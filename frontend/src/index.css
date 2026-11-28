@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: #09090b;
+    --surface: #111114;
+    --card: #18181b;
+    --elevated: #202024;
+    --foreground: #fafafa;
+    --secondary: #d4d4d8;
+    --muted: #a1a1aa;
+    --border: #27272a;
+    --primary: #e11d48;
+    --primary-hover: #be123c;
+    --success: #22c55e;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    color: var(--foreground);
+    background: var(--background);
+    font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
+  body { margin: 0; min-width: 0; background: var(--background); }
+  :focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+  ::selection { background: var(--primary); color: var(--foreground); }
+  input, select, textarea, option { color-scheme: dark; }
+  input[type="checkbox"], input[type="radio"] { accent-color: var(--primary); }
+}
+
+@layer components {
+  .dark-grid {
+    background-image:
+      linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+  .public-section { border-top: 1px solid #27272a; }
+  .accent-word { color: #e11d48; }
+  .resource-card { transition: transform .18s ease, border-color .18s ease, background .18s ease; }
+  .resource-card:hover { transform: translateY(-3px); border-color: #3f3f46; background: #1c1c20; }
+  .public-link { color: #a1a1aa; transition: color .18s ease; }
+  .public-link:hover { color: #fafafa; }
+  @media (max-width: 640px) {
+    button, [role="button"], a.inline-flex { min-height: 44px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  }
+  .surface-card-hover {
+    transition: transform .18s ease, border-color .18s ease, background-color .18s ease;
+  }
+  .surface-card-hover:hover {
+    transform: translateY(-2px);
+    border-color: #3f3f46;
+    background-color: var(--elevated);
+  }
+}
+
+/* Formatted text resources (editor + student view) */
+.rich { max-width: 76ch; margin-inline: auto; line-height: 1.8; color: var(--foreground); word-break: break-word; }
+.rich h1 { font-size: 1.75rem; font-weight: 700; margin: 1.2em 0 .5em; }
+.rich h2 { font-size: 1.4rem; font-weight: 700; margin: 1.1em 0 .5em; }
+.rich h3 { font-size: 1.15rem; font-weight: 600; margin: 1em 0 .4em; }
+.rich p { margin: .6em 0; }
+.rich ul { list-style: disc; padding-left: 1.5rem; margin: .6em 0; }
+.rich ol { list-style: decimal; padding-left: 1.5rem; margin: .6em 0; }
+.rich a { color: #fb7185; text-decoration: underline; }
+.rich blockquote { border-left: 3px solid var(--border); padding-left: 1rem; color: var(--secondary); margin: .8em 0; }
+.rich code { background: var(--elevated); color: #fda4af; padding: .1em .35em; border-radius: 4px; font-size: .9em; }
+.rich pre { background: #111114; color: #e4e4e7; padding: 1rem; border: 1px solid var(--border); border-radius: 10px; overflow-x: auto; margin: .8em 0; }
+.rich pre code { background: transparent; padding: 0; color: inherit; }
+.rich .tableWrapper, .rich-scroll { overflow-x: auto; }
+.rich table { border-collapse: collapse; margin: .8em 0; min-width: 50%; }
+.rich th, .rich td { border: 1px solid var(--border); padding: .55rem .75rem; text-align: left; vertical-align: top; min-width: 80px; }
+.rich th { background: var(--elevated); font-weight: 600; }
+.rich .selectedCell { background: #4c0519; }
+.rich-editor { background: #18181b; color: var(--foreground); }
+.rich-editor .rich { max-width: none; margin-inline: 0; }
+.rich-editor .ProseMirror { min-height: 320px; padding: 1rem; outline: none; }
+.rich-editor .ProseMirror p.is-empty:first-child::before { content: attr(data-placeholder); color: var(--muted); float: left; height: 0; pointer-events: none; }
+.col-resize-handle, .rich .column-resizer { display: none; }
+
+.data-cell-selected { background: #4c0519 !important; }

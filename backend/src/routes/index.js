@@ -1,0 +1,23 @@
+import { Router } from 'express';
+import authRoutes from './authRoutes.js';
+import batchRoutes from './batchRoutes.js';
+import dashboardRoutes from './dashboardRoutes.js';
+import fileRoutes from './fileRoutes.js';
+import moduleRoutes from './moduleRoutes.js';
+import publicRoutes from './publicRoutes.js';
+import resourceRoutes from './resourceRoutes.js';
+import settingsRoutes from './settingsRoutes.js';
+import uploadRoutes from './uploadRoutes.js';
+
+const r = Router();
+r.get('/health', (req, res) => res.json({ success: true, status: 'ok' }));
+r.use('/auth', authRoutes);
+r.use('/public', publicRoutes);
+r.use('/admin/dashboard', dashboardRoutes);
+r.use('/batches', batchRoutes);
+r.use('/modules', moduleRoutes);
+r.use('/resources', resourceRoutes);
+r.use('/uploads', uploadRoutes);
+r.use('/files', fileRoutes);
+r.use('/settings', settingsRoutes);
+export default r;
