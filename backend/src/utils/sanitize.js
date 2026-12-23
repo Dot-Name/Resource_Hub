@@ -15,7 +15,7 @@ export const cleanHtml = (html = '') =>
   });
 
 // Never leak Cloudinary internals to API clients.
-export const SAFE_SELECT = '-file.cloudinaryPublicId -file.secureUrl -file.deliveryType';
+export const SAFE_SELECT = '-file.cloudinaryPublicId -file.secureUrl -file.deliveryType -file.storageKey -file.bucket';
 
 export function shape(r) {
   if (!r) return r;
@@ -24,6 +24,8 @@ export function shape(r) {
     delete o.file.cloudinaryPublicId;
     delete o.file.secureUrl;
     delete o.file.deliveryType;
+    delete o.file.storageKey;
+    delete o.file.bucket;
   }
   const batch = o.batchId && o.batchId._id ? o.batchId : null;
   const mod = o.moduleId && o.moduleId._id ? o.moduleId : null;

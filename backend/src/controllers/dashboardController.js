@@ -12,7 +12,7 @@ export const getDashboard = asyncHandler(async (req, res) => {
     Batch.countDocuments(),
     Module.countDocuments(),
     Resource.countDocuments(),
-    Resource.countDocuments({ 'file.cloudinaryPublicId': { $exists: true } }),
+    Resource.countDocuments({ file: { $exists: true } }),
     Resource.countDocuments({ type: 'text' }),
     Resource.aggregate([{ $match: { file: { $exists: true } } }, { $group: { _id: null, bytes: { $sum: '$file.fileSize' } } }]),
     recent({ createdAt: -1 }),

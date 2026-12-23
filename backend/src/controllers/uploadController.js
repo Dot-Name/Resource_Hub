@@ -10,6 +10,7 @@ import { assertModuleInBatch } from './resourceController.js';
 
 const fileMeta = (file, up) => ({
   originalName: file.originalname,
+  storageProvider: 'cloudinary',
   cloudinaryPublicId: up.public_id,
   secureUrl: up.secure_url,
   format: extOf(file.originalname),
@@ -65,6 +66,7 @@ export const replaceFile = asyncHandler(async (req, res) => {
   if (!resource) throw new ApiError(404, 'Resource not found');
   if (resource.type === 'text') throw new ApiError(400, 'Text resources do not have files');
 
+  if (req.file.size > 10 * 1024 * 1024) throw new ApiError(413, 'Files larger than 10 MB must use the Tigris multipart upload');
   const up = await uploadBuffer(req.file.buffer, {
     subfolder: `${resource.batchId}/${resource.moduleId}`,
     filename: req.file.originalname,

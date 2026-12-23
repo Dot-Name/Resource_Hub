@@ -19,7 +19,14 @@ export const env = {
     // "upload" = public delivery URL (unguessable UUID names); "authenticated" = signed URLs only
     deliveryType: process.env.CLOUDINARY_DELIVERY_TYPE === 'authenticated' ? 'authenticated' : 'upload',
   },
-  maxFileSizeMb: num(process.env.MAX_FILE_SIZE_MB, 10),
+  maxFileSizeMb: num(process.env.TIGRIS_MAX_FILE_SIZE_MB, num(process.env.MAX_FILE_SIZE_MB, 150)),
+  tigris: {
+    region: process.env.AWS_REGION || 'auto',
+    endpoint: process.env.AWS_ENDPOINT_URL_S3,
+    accessKeyId: process.env.AWS_ACCESS_KEY_ID,
+    secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
+    bucket: process.env.AWS_BUCKET_NAME || 'resource-hub',
+  },
   previewMaxRows: num(process.env.PREVIEW_MAX_ROWS, 5000),
   previewMaxBytes: num(process.env.PREVIEW_MAX_FILE_MB, 20) * 1024 * 1024,
   admin: {

@@ -5,7 +5,8 @@ import { FILE_TYPES, GENERIC_MIMES, extOf } from '../utils/constants.js';
 
 const base = {
   storage: multer.memoryStorage(), // streamed straight to Cloudinary; nothing is written to the app server disk
-  limits: { fileSize: env.maxFileSizeMb * 1024 * 1024, files: 10 },
+  // Large objects use the direct-to-Tigris multipart API and never enter Express.
+  limits: { fileSize: Math.min(env.maxFileSizeMb, 10) * 1024 * 1024, files: 10 },
   fileFilter: (req, file, cb) => {
     // multer decodes filenames as latin1; restore UTF-8
     file.originalname = Buffer.from(file.originalname, 'latin1').toString('utf8');

@@ -7,6 +7,7 @@ export const getSettings = asyncHandler(async (req, res) => {
     success: true,
     settings: {
       maxFileSizeMb: env.maxFileSizeMb,
+      tigrisMaxFileSizeMb: env.maxFileSizeMb,
       allowedExtensions: Object.keys(FILE_TYPES),
       tabularExtensions: TABULAR_EXTS,
       previewMaxRows: env.previewMaxRows,

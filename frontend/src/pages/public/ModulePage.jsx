@@ -36,10 +36,10 @@ export default function ModulePage() {
   const { batch, module: mod } = data;
 
   return (
-    <div className="mx-auto max-w-7xl px-5 py-10 lg:px-8">
+    <div className="mx-auto w-full min-w-0 max-w-7xl px-4 py-8 sm:px-5 sm:py-10 lg:px-8">
       <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: batch.name, to: `/batches/${mod.batchId}` }, { label: mod.title }]} />
-      <section className="rounded-2xl border border-[#27272a] bg-[#111114] px-5 py-6">
-        <Link to={`/batches/${mod.batchId}`} className="text-xs font-semibold uppercase tracking-[0.14em] text-rose-300 hover:text-rose-200">{batch.name}</Link>
+      <section className="min-w-0 rounded-2xl border border-[#27272a] bg-[#111114] px-4 py-5 sm:px-5 sm:py-6">
+        <Link to={`/batches/${mod.batchId}`} className="block max-w-full truncate text-xs font-semibold uppercase tracking-[0.1em] text-rose-300 hover:text-rose-200 sm:tracking-[0.14em]">{batch.name}</Link>
         <h1 className="mt-2 break-words text-2xl font-bold tracking-tight text-white sm:text-4xl">{mod.title}</h1>
         {mod.description && <p className="mt-3 max-w-2xl text-sm leading-6 text-zinc-400">{mod.description}</p>}
         <p className="mt-4 text-sm text-zinc-400">{data.resources.length} learning resource{data.resources.length !== 1 ? 's' : ''}</p>
@@ -52,8 +52,8 @@ export default function ModulePage() {
         </div>
         <p className="text-xs text-zinc-400">{list.length} shown</p>
       </div>
-      <div className="mb-4 mt-3 grid gap-2 sm:grid-cols-[1fr_auto_auto]">
-        <div className="relative">
+      <div className="mb-4 mt-3 grid min-w-0 gap-2 sm:grid-cols-[minmax(0,1fr)_auto_auto]">
+        <div className="relative min-w-0">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
           <Input aria-label="Search in this module" placeholder="Search in this module…" className="!pl-9" value={q} onChange={(e) => setQ(e.target.value)} />
         </div>
@@ -68,10 +68,10 @@ export default function ModulePage() {
       {list.length === 0 ? (
         <EmptyState title={data.resources.length ? 'No matching resources' : 'No resources yet'} icon={FileX} />
       ) : (
-        <ul className="grid gap-3">
+        <ul className="grid min-w-0 gap-3">
           {list.map((r) => (
-            <li key={r._id} className="surface-card-hover flex flex-col gap-3 rounded-2xl border border-[#303036] bg-[#18181b] p-4 sm:flex-row sm:items-center">
-              <Link to={`/resources/${r._id}`} className="group flex min-w-0 flex-1 items-center gap-3">
+            <li key={r._id} className="surface-card-hover flex min-w-0 flex-col gap-3 rounded-2xl border border-[#303036] bg-[#18181b] p-3 sm:flex-row sm:items-center sm:p-4">
+              <Link to={`/resources/${r._id}`} className="group flex w-full min-w-0 flex-1 items-center gap-3">
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#303036] bg-[#202024] text-rose-300"><FileIcon resource={r} /></span>
                 <div className="min-w-0">
                   <p className="truncate font-medium text-white group-hover:text-rose-300">{r.title}</p>
@@ -81,9 +81,9 @@ export default function ModulePage() {
                   </p>
                 </div>
               </Link>
-              <div className="flex gap-2">
-                <Link to={`/resources/${r._id}`}><Button variant="secondary" size="sm" icon={Eye}>{r.type === 'text' ? 'Read' : 'Preview'}</Button></Link>
-                {r.file && <Button size="sm" icon={Download} onClick={() => downloadResource(r)}>Download</Button>}
+              <div className="grid w-full min-w-0 grid-cols-2 gap-2 sm:flex sm:w-auto sm:shrink-0">
+                <Link className={r.file ? 'min-w-0' : 'col-span-2 min-w-0'} to={`/resources/${r._id}`}><Button className="w-full whitespace-nowrap sm:w-auto" variant="secondary" size="sm" icon={Eye}>{r.type === 'text' ? 'Read' : 'Preview'}</Button></Link>
+                {r.file && <Button className="w-full whitespace-nowrap sm:w-auto" size="sm" icon={Download} onClick={() => downloadResource(r)}>Download</Button>}
               </div>
             </li>
           ))}

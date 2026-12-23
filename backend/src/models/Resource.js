@@ -3,8 +3,11 @@ import mongoose from 'mongoose';
 const fileSchema = new mongoose.Schema(
   {
     originalName: { type: String, required: true },
-    cloudinaryPublicId: { type: String, required: true },
-    secureUrl: { type: String, required: true },
+    storageProvider: { type: String, enum: ['cloudinary', 'tigris'], default: 'cloudinary' },
+    cloudinaryPublicId: { type: String },
+    secureUrl: { type: String },
+    storageKey: { type: String },
+    bucket: { type: String },
     format: { type: String, default: '' },
     mimeType: { type: String, default: 'application/octet-stream' },
     fileSize: { type: Number, default: 0 },

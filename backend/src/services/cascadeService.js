@@ -1,16 +1,23 @@
 import Batch from '../models/Batch.js';
 import Module from '../models/Module.js';
 import Resource from '../models/Resource.js';
-import { destroyMany } from './cloudinaryService.js';
+import { destroyAsset } from './cloudinaryService.js';
+import { deleteTigrisObject } from './tigrisService.js';
+
+async function deleteStoredFile(file) {
+  if (!file) return;
+  if (file.storageProvider === 'tigris' || (!file.storageProvider && file.storageKey)) return deleteTigrisObject(file);
+  return destroyAsset(file);
+}
 
 async function removeResources(filter) {
   const resources = await Resource.find(filter).select('file').lean();
-  await destroyMany(resources.map((r) => r.file));
+  for (const r of resources) await deleteStoredFile(r.file);
   await Resource.deleteMany(filter);
 }
 
 export async function deleteResourceCascade(resource) {
-  await destroyMany([resource.file]);
+  await deleteStoredFile(resource.file);
   await Resource.deleteOne({ _id: resource._id });
 }
 

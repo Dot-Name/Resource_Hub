@@ -39,7 +39,7 @@ export default function PublicLayout() {
           </nav>
         </div>
       )}
-      <main className="flex-1"><Outlet /></main>
+      <main className="min-w-0 flex-1"><Outlet /></main>
       <footer className="border-t border-[#27272a]">
         <div className="mx-auto grid max-w-7xl gap-8 px-5 py-12 lg:grid-cols-[1fr_auto] lg:px-8">
           <div>
